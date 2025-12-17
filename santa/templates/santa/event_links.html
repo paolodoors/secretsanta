@@ -1,0 +1,27 @@
+{% extends 'santa/base.html' %}
+
+{% block title %}Secret Links - {{ event.name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'event_detail' event.id %}" class="back-link">← Back to Event</a>
+
+<h1>{{ event.name }} - Secret Links</h1>
+
+<p style="margin-bottom: 20px; color: #666;">
+    Share these secret links with each participant. Each link will reveal who they're giving a gift to.
+    <strong>Keep these links private!</strong>
+</p>
+
+{% for participant in participants %}
+<div class="link-box">
+    <strong>{{ participant.name }}</strong>
+    <a href="{{ request.scheme }}://{{ request.get_host }}{% url 'reveal_assignment' participant.secret_token %}" target="_blank">
+        {{ request.scheme }}://{{ request.get_host }}{% url 'reveal_assignment' participant.secret_token %}
+    </a>
+</div>
+{% endfor %}
+
+<p style="margin-top: 20px; color: #888; font-size: 14px;">
+    Tip: You can re-shuffle the event from the event detail page if needed.
+</p>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'santa/base.html' %}
+
+{% block title %}Secret Santa - Events{% endblock %}
+
+{% block content %}
+<h1>Secret Santa</h1>
+
+<h2>Create New Event</h2>
+<form method="post" action="{% url 'create_event' %}">
+    {% csrf_token %}
+    <label for="event_name">Event Name:</label>
+    <input type="text" id="event_name" name="event_name" required placeholder="Christmas 2025">
+
+    <label for="participants">Participants (one per line):</label>
+    <textarea id="participants" name="participants" required placeholder="Alice&#10;Bob&#10;Charlie&#10;Diana"></textarea>
+
+    <button type="submit">Create Event</button>
+</form>
+
+<h2>Existing Events</h2>
+{% if events %}
+<ul class="event-list">
+    {% for event in events %}
+    <li class="event-item">
+        <div>
+            <a href="{% url 'event_detail' event.id %}">{{ event.name }}</a>
+            <small style="color: #888; margin-left: 10px;">
+                {{ event.participants.count }} participants
+                {% if event.is_shuffled %} • Shuffled{% endif %}
+            </small>
+        </div>
+        <small style="color: #888;">{{ event.created_at|date:"M d, Y" }}</small>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p style="color: #888;">No events yet. Create one above!</p>
+{% endif %}
+{% endblock %}

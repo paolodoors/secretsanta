@@ -1,0 +1,27 @@
+{% extends 'santa/base.html' %}
+
+{% block title %}{{ event.name }} - Secret Santa{% endblock %}
+
+{% block content %}
+<a href="{% url 'event_list' %}" class="back-link">← Back to Events</a>
+
+<h1>{{ event.name }}</h1>
+
+<h2>Participants ({{ participants.count }})</h2>
+<ul class="participants-list">
+    {% for participant in participants %}
+    <li>{{ participant.name }}</li>
+    {% endfor %}
+</ul>
+
+{% if event.is_shuffled %}
+<p style="margin-bottom: 20px; color: #28a745; font-weight: 600;">This event has been shuffled!</p>
+<a href="{% url 'event_links' event.id %}" class="btn">View Secret Links</a>
+{% else %}
+<p style="margin-bottom: 20px;">Ready to shuffle? This will randomly assign each participant to give a gift to another person.</p>
+<form method="post" action="{% url 'perform_shuffle' event.id %}">
+    {% csrf_token %}
+    <button type="submit">Shuffle Participants</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'santa/base.html' %}
+
+{% block title %}Your Secret Santa Assignment{% endblock %}
+
+{% block content %}
+<h1>Hello, {{ participant.name }}!</h1>
+
+{% if assignment %}
+<div style="text-align: center; padding: 40px 20px;">
+    <p style="font-size: 1.2em; margin-bottom: 20px; color: #666;">
+        For <strong>{{ participant.event.name }}</strong>, you are the Secret Santa for:
+    </p>
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 12px; margin: 20px 0;">
+        <h2 style="font-size: 2.5em; margin: 0; color: white;">{{ assignment.receiver.name }}</h2>
+    </div>
+    <p style="color: #888; margin-top: 20px;">
+        Remember to keep this a secret!
+    </p>
+</div>
+{% else %}
+<p style="text-align: center; color: #888; padding: 40px 20px;">
+    The Secret Santa assignments for <strong>{{ participant.event.name }}</strong> haven't been made yet.
+    Check back later!
+</p>
+{% endif %}
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'event_list' %}" class="back-link">View All Events</a>
+</div>
+{% endblock %}
